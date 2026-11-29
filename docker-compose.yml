@@ -1,0 +1,40 @@
+# Dev:  `cd backend && ./gradlew bootRun --args='--spring.profiles.active=dev'` starts only postgres.
+# Full: `docker compose --profile app up --build` (needs OSTIGT_ADMIN_USERNAME / OSTIGT_ADMIN_PASSWORD set).
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: ostigt
+      POSTGRES_USER: ostigt
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ostigt}
+    ports:
+      - "5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ostigt -d ostigt"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    profiles: [app]
+    build: ./backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/ostigt
+      SPRING_DATASOURCE_USERNAME: ostigt
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-ostigt}
+      OSTIGT_ADMIN_USERNAME: ${OSTIGT_ADMIN_USERNAME:-}
+      OSTIGT_ADMIN_PASSWORD: ${OSTIGT_ADMIN_PASSWORD:-}
+      OSTIGT_CORS_ALLOWED_ORIGINS: ${OSTIGT_CORS_ALLOWED_ORIGINS:-}
+      SERVER_SERVLET_SESSION_COOKIE_SECURE: ${OSTIGT_COOKIE_SECURE:-true}
+      # Parent domain shared with the frontend, e.g. tenje.se, so the browser sends the cookies to api.tenje.se.
+      SERVER_SERVLET_SESSION_COOKIE_DOMAIN: ${OSTIGT_COOKIE_DOMAIN:-}
+    ports:
+      - "8080:8080"
+
+volumes:
+  pgdata:

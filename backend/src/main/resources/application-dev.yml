@@ -1,0 +1,19 @@
+spring:
+  docker:
+    compose:
+      enabled: true
+      file: ../docker-compose.yml
+      lifecycle-management: start-only
+
+server:
+  servlet:
+    session:
+      cookie:
+        secure: false
+
+ostigt:
+  admin:
+    username: admin
+    password: admin
+  cors:
+    allowed-origins: http://localhost:5173

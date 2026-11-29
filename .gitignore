@@ -1,0 +1,7 @@
+.DS_Store
+.env
+.idea/
+.vscode/
+node_modules/
+# Start image handed over to the bjorntp.github.io site; not part of this repo.
+start-page/
