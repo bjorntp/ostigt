@@ -91,6 +91,7 @@ OSTIGT_ADMIN_USERNAME=me OSTIGT_ADMIN_PASSWORD='something-long' docker compose -
 | `OSTIGT_COOKIE_SECURE` | Defaults to `true`. Only set it to `false` for plain-HTTP testing. |
 | `OSTIGT_COOKIE_DOMAIN` | Parent domain shared by the frontend and API, e.g. `tenje.se`. Applies to both the session and CSRF cookies. Leave unset in dev. |
 | `POSTGRES_PASSWORD` | Database password, defaults to `ostigt`. Change it in production. |
+| `OSTIGT_API_PORT` | Host port for the API, defaults to `8080`. |
 
 ## API
 
