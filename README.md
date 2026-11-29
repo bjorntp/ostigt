@@ -127,7 +127,7 @@ The DTOs are in `*/api/dto/*DTO.java`. Mirror them by hand in the frontend.
 |---|---|---|
 | Start page `tenje.se/` | `bjorntp/bjorntp.github.io` (user site, custom domain `tenje.se`) | Separate repo. |
 | Journal `tenje.se/ostigt/` | GitHub Pages project site of this repo | `.github/workflows/pages.yml` runs lint, tests and the build on every push to `main` that touches `web/`. Because `tenje.se` is the user site's custom domain, this project site is served at `tenje.se/ostigt/`. `404.html` is a copy of `index.html` so deep links work. |
-| API `api.tenje.se` | Docker on the home server | `docker compose --profile app up -d --build` behind a reverse proxy with TLS. |
+| API `api.tenje.se` | Docker on `systemet-vm` (192.168.1.39), in `~/ostigt`, host port `3002` | `git pull && docker compose --profile app up -d --build`. The home nginx terminates TLS for `api.tenje.se` and proxies to `192.168.1.39:3002`. |
 
 DNS: `api.tenje.se` is a CNAME to `api.bjorntp.com` (dynamic DNS). The reverse proxy must accept the host `api.tenje.se` and have a certificate for it.
 
