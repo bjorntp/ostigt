@@ -3,6 +3,7 @@
 services:
   postgres:
     image: postgres:17
+    restart: unless-stopped
     environment:
       POSTGRES_DB: ostigt
       POSTGRES_USER: ostigt
@@ -21,6 +22,7 @@ services:
   api:
     profiles: [app]
     build: ./backend
+    restart: unless-stopped
     depends_on:
       postgres:
         condition: service_healthy
