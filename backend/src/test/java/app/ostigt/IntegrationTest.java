@@ -13,7 +13,8 @@ import org.springframework.test.web.servlet.MockMvc;
 
 @SpringBootTest(properties = {
         "ostigt.admin.username=" + IntegrationTest.ADMIN_USERNAME,
-        "ostigt.admin.password=" + IntegrationTest.ADMIN_PASSWORD
+        "ostigt.admin.password=" + IntegrationTest.ADMIN_PASSWORD,
+        "ostigt.cors.allowed-origins=" + IntegrationTest.FRONTEND_ORIGIN
 })
 @AutoConfigureMockMvc
 @Import(TestcontainersConfiguration.class)
@@ -21,6 +22,7 @@ public abstract class IntegrationTest {
 
     protected static final String ADMIN_USERNAME = "admin";
     protected static final String ADMIN_PASSWORD = "admin-test-password";
+    protected static final String FRONTEND_ORIGIN = "https://frontend.example";
 
     @Autowired
     protected MockMvc mvc;
